@@ -4,6 +4,7 @@ node_modules/
 
 # 构建产物
 dist/
+dist-web/
 coverage/
 *.tsbuildinfo
 
@@ -32,3 +33,6 @@ _research/
 # 与本项目无关的 DSH 插件样例
 composer-balance/
 composer-live-usage/
+test-results/
+playwright-report/
+blob-report/

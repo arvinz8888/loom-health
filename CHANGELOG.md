@@ -38,6 +38,15 @@
   - `backend.ts`：`KeyValueBackend` 端口 + 内存实现
   - 11 个测试：往返、错口令、**篡改检测**、**落盘无明文**、改口令、迁移
 - 测试增至 **56 个**
+- **界面（S4）**：Vite + React，四个屏幕
+  - 口令门（新建 / 打开）、建档、急救卡、记录编辑
+  - `src/ui/`：`useLoom` 状态钩子、`LockScreen` / `OnboardingScreen` / `CardScreen` / `EditScreen`
+  - 深色模式、移动优先布局
+- **持久化竞态修复**：状态只在**保存成功后**更新，界面显示 = 已落盘
+- **密钥缓存**：PBKDF2 只派生一次，避免每次按键重算（210k 次迭代 → 单次 ~2ms）
+- 写入串行化队列，连续编辑不会互相覆盖
+- **Playwright E2E**：3 条真实浏览器用例（建档→补过敏→导出 / 刷新后仍在 / 错误口令打不开）
+- 产品截图脚本 `scripts/screenshot.mjs`
 
 ### Changed
 

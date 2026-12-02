@@ -63,7 +63,7 @@ describe("medication validation", () => {
 
   // MED-05
   it("缺失剂量时保持缺失，不推断", () => {
-    const r = validateMedication(draft({ dose: undefined }));
+    const r = validateMedication(draft());
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.value.dose).toBeUndefined();
   });

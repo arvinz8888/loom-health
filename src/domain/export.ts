@@ -1,14 +1,7 @@
 import { type Field, buildEmergencyCard } from "./card.js";
+import { SEVERITY_LABEL } from "./labels.js";
 import { SCHEMA_VERSION } from "./schema.js";
-import type {
-  Allergy,
-  Condition,
-  Evidence,
-  Medication,
-  Severity,
-  Subject,
-  Visit,
-} from "./types.js";
+import type { Allergy, Condition, Evidence, Medication, Subject, Visit } from "./types.js";
 
 /** 导出用的证据摘要：**不含 `storedPath`**（spec EXP-03）。 */
 export interface EvidenceSummary {
@@ -39,13 +32,6 @@ export interface ExportBundle {
   medications: readonly Medication[];
   evidence: readonly EvidenceSummary[];
 }
-
-const SEVERITY_LABEL: Record<Severity, string> = {
-  severe: "严重",
-  moderate: "中度",
-  mild: "轻度",
-  unknown: "程度未知",
-};
 
 function toEvidenceSummary(e: Evidence): EvidenceSummary {
   return {

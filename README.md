@@ -23,6 +23,8 @@
 
 这个产品只解决这一件事。
 
+![急救卡](docs/assets/card.png)
+
 ## 四个屏幕
 
 ```
@@ -50,10 +52,15 @@
 
 ```bash
 npm install
+npm run dev        # 本地开发（http://localhost:5173）
 npm run verify     # lint + typecheck + test + build
+npm run e2e        # Playwright 端到端（需先 build:web）
 ```
 
 要求 Node ≥ 22。
+
+> 如果 `npm install` 报缓存权限错误，用本地缓存：
+> `npm install --cache "$PWD/.npm-cache"`。**不要用 sudo。**
 
 ## 文档
 
