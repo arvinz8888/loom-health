@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+      - run: npm run verify
+
+  guard:
+    name: 硬约束检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 零网络出站
+        run: |
+          if grep -rnE '\bfetch\(|XMLHttpRequest|https?\.request' src --include='*.ts' | grep -v '\.test\.ts'; then
+            echo "::error::检测到网络调用。v1.0 不允许任何网络出站。"
+            exit 1
+          fi
+
+      # 只检查 src/：README 与文档里合法地出现"没有排名/没有同龄对比"这类否定表述。
+      - name: 禁用词检查（仅 src/）
+        run: |
+          if grep -rnE '同龄|排名|落后于|评分' src --include='*.ts'; then
+            echo "::error::检测到禁用词（不评价孩子）。"
+            exit 1
+          fi

@@ -1,0 +1,34 @@
+# 依赖
+node_modules/
+.npm-cache/
+
+# 构建产物
+dist/
+coverage/
+*.tsbuildinfo
+
+# 本地数据（绝不入库）
+data/
+*.loom
+*.sqlite
+*.sqlite3
+*.db
+
+# 环境
+.env
+.env.*
+!.env.example
+
+# 工具
+.DS_Store
+*.log
+.vite/
+.stryker-tmp/
+.turbo/
+
+# 调研用的外部仓库（体积大，不发布）
+_research/
+
+# 与本项目无关的 DSH 插件样例
+composer-balance/
+composer-live-usage/
