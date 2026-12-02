@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "ignore": ["dist", "dist-web", "coverage", "node_modules", "_research", "docs"]
+    "ignore": ["dist", "dist-web", "coverage", "node_modules", "_research", "docs", "public"]
   },
   "formatter": {
     "enabled": true,

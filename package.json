@@ -1,6 +1,6 @@
 {
   "name": "loom-health",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "本地优先的儿童健康账本：急诊卡、就医记录、用药史，一键导出",
   "license": "Apache-2.0",
   "type": "module",
@@ -27,7 +27,9 @@
     "build:web": "vite build",
     "preview": "vite preview",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "icons": "node scripts/make-icons.mjs",
+    "screenshot": "node scripts/screenshot.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",

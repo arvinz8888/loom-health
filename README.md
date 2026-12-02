@@ -48,16 +48,40 @@
 - 数据存本地，加密
 - 可随时导出、可删除
 
+## 安装
+
+**给自己用：**
+
+```bash
+npm install
+npm run dev        # → http://localhost:5173
+```
+
+或者构建成静态站点，丢到任意静态托管：
+
+```bash
+npm run build      # → dist-web/
+npx serve dist-web
+```
+
+然后在浏览器里 **添加到主屏幕**（iPhone：分享 → 添加到主屏幕；Android：菜单 → 安装应用）。
+装到主屏后，急诊时一秒打开。
+
+详见 [docs/QUICKSTART.md](docs/QUICKSTART.md)。
+
 ## 开发
 
 ```bash
 npm install
-npm run dev        # 本地开发（http://localhost:5173）
-npm run verify     # lint + typecheck + test + build
-npm run e2e        # Playwright 端到端（需先 build:web）
+npm run dev        # 本地开发
+npm run verify     # lint + typecheck + 单测 + 构建
+npm run e2e        # Playwright 端到端（需先 npm run build:web）
+npm run icons      # 重新生成 PWA 图标
 ```
 
 要求 Node ≥ 22。
+
+发布前请走一遍 [docs/RELEASE.md](docs/RELEASE.md) 的检查清单。
 
 > 如果 `npm install` 报缓存权限错误，用本地缓存：
 > `npm install --cache "$PWD/.npm-cache"`。**不要用 sudo。**
@@ -69,6 +93,8 @@ npm run e2e        # Playwright 端到端（需先 build:web）
 | [docs/00-product-thesis-v1.0.md](docs/00-product-thesis-v1.0.md) | 产品定义（终版） |
 | [docs/08-delivery-plan.md](docs/08-delivery-plan.md) | 交付流程（9 阶段 / 6 门） |
 | [docs/adr/](docs/adr/) | 架构决策记录 |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | 3 分钟上手 |
+| [docs/RELEASE.md](docs/RELEASE.md) | 发布检查清单 |
 | [docs/README.md](docs/README.md) | 全部文档索引 |
 
 ## 路线图

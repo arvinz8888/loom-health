@@ -104,3 +104,40 @@ test("加密备份可以恢复被清空的数据", async ({ page }) => {
   await expect(card).toContainText("王小满");
   await expect(card).toContainText("青霉素");
 });
+
+test("PWA：manifest 可用，service worker 已注册", async ({ page }) => {
+  await page.goto("/");
+
+  expect(await page.getAttribute('link[rel="manifest"]', "href")).toBe("/manifest.webmanifest");
+
+  const response = await page.request.get("/manifest.webmanifest");
+  expect(response.ok()).toBeTruthy();
+  const manifest = (await response.json()) as { name: string; icons: unknown[] };
+  expect(manifest.name).toContain("Loom");
+  expect(manifest.icons.length).toBeGreaterThan(0);
+
+  await expect
+    .poll(async () =>
+      page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
+    )
+    .toBeGreaterThan(0);
+});
+
+test("断网后仍能打开（离线外壳）", async ({ page, context }) => {
+  await page.goto("/");
+
+  // 等 SW 接管，并刷新一次让首页进入缓存
+  await expect
+    .poll(async () =>
+      page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
+    )
+    .toBeGreaterThan(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Loom" })).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload();
+
+  await expect(page.getByRole("heading", { name: "Loom" })).toBeVisible();
+  await expect(page.getByLabel("口令")).toBeVisible();
+});

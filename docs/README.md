@@ -8,7 +8,12 @@
 | 文件 | 内容 | 状态 |
 |---|---|---|
 | **[00-product-thesis-v1.0.md](00-product-thesis-v1.0.md)** | **产品定义书 · 终版**：方向、形态、指标、路线图、风险 | ✅ **当前唯一有效版本** |
-| [07-review-synthesis.md](07-review-synthesis.md) | 五人对抗评审合并结论 + v0.4 修订清单 | ✅ |
+| [QUICKSTART.md](QUICKSTART.md) | 3 分钟上手 | ✅ |
+| [RELEASE.md](RELEASE.md) | 发布检查清单 | ✅ |
+| [08-delivery-plan.md](08-delivery-plan.md) | 交付流程（9 阶段 / 6 门） | ✅ |
+| [specs/](specs/) | 功能规格与追踪矩阵 | ✅ |
+| [adr/](adr/) | 架构决策记录（0001 技术栈 / 0002 存储加密） | ✅ |
+| [07-review-synthesis.md](07-review-synthesis.md) | 五人对抗评审合并结论 | ✅ |
 | [06-adversarial-review-log.md](06-adversarial-review-log.md) | 五人评审原文（投资人/大厂/合规/技术/用户） | ✅ |
 
 ## 参考（证据层）
