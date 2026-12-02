@@ -2,7 +2,7 @@
  * Loom —— 本地优先的儿童健康账本。
  */
 
-export const VERSION = "0.0.0";
+export { VERSION } from "./version.js";
 
 export { SCHEMA_VERSION } from "./domain/schema.js";
 

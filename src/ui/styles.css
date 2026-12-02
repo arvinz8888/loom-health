@@ -370,3 +370,40 @@ button {
     font-size: 22px;
   }
 }
+
+/* ---- 设置 ---- */
+
+.small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.danger-zone {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--line));
+}
+
+.secondary.danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--line));
+}
+
+.lock-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.lock-links .link {
+  margin-top: 14px;
+}
+
+.field input[type="file"] {
+  padding: 10px;
+  font-size: 14px;
+}

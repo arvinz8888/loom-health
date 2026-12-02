@@ -71,3 +71,36 @@ test("错误口令打不开", async ({ page }) => {
   await page.getByRole("button", { name: "打开" }).click();
   await expect(page.getByRole("alert")).toContainText("解密失败");
 });
+
+test("加密备份可以恢复被清空的数据", async ({ page }) => {
+  await createProfile(page);
+
+  await page.getByRole("button", { name: "记录" }).click();
+  await page.getByPlaceholder("过敏原，如 青霉素").fill("青霉素");
+  await page.getByRole("button", { name: "添加" }).first().click();
+  await expect(page.getByText("青霉素")).toBeVisible();
+
+  // 下载加密备份
+  await page.getByRole("button", { name: "更多" }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "下载加密备份" }).click();
+  const download = await downloadPromise;
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  expect(download.suggestedFilename()).toMatch(/^loom-backup-\d{4}-\d{2}-\d{2}\.json$/);
+
+  // 清空
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.getByRole("button", { name: "清空全部数据" }).click();
+  await expect(page.getByRole("heading", { name: "Loom" })).toBeVisible();
+
+  // 从备份恢复
+  await page.getByRole("button", { name: "从备份恢复" }).click();
+  await page.locator('input[type="file"]').setInputFiles(backupPath as string);
+  await page.getByLabel("备份口令").fill(PASSPHRASE);
+  await page.getByRole("button", { name: "恢复并打开" }).click();
+
+  const card = page.getByTestId("emergency-card");
+  await expect(card).toContainText("王小满");
+  await expect(card).toContainText("青霉素");
+});
