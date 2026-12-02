@@ -14,6 +14,12 @@
 - CI 硬约束检查：零网络出站、禁用词（仅 `src/`）
 - ADR-0001：技术栈选型
 - 产品定义 v1.0、交付流程 v1.0
+- **规格（S2）**：`docs/specs/` —— 数据模型、急救卡、就诊与用药、导出
+- **领域层纵向切片**：`src/domain/`
+  - `types.ts`：Subject / Allergy / Condition / Medication / Visit / SourceRef
+  - `date.ts`：严格 `YYYY-MM-DD` 解析、分阶段年龄格式化
+  - `card.ts`：急救卡构建器，**"未记录"与"无过敏"三态分离**
+- 19 个单元测试，覆盖 CARD-01 ~ CARD-10、DM 日期规则
 
 ### Changed
 
