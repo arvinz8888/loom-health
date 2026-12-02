@@ -30,6 +30,14 @@
   - 状态与日期一致性校验（MED-03）
 - `Result<T, E>` 显式错误类型，领域层不抛异常
 - 测试增至 **45 个**
+- **存储层（S3）**：`src/storage/`
+  - ADR-0002：加密 JSON 文档存储（否决 SQLite/Tauri/服务端，含理由）
+  - `crypto.ts`：AES-256-GCM + PBKDF2-SHA256（210,000 次迭代）
+  - `store.ts`：`saveDocument` / `loadDocument` / `changePassphrase` / `destroyAll`
+  - `document.ts`：`schemaVersion` 逐级迁移，**拒绝打开更高版本**
+  - `backend.ts`：`KeyValueBackend` 端口 + 内存实现
+  - 11 个测试：往返、错口令、**篡改检测**、**落盘无明文**、改口令、迁移
+- 测试增至 **56 个**
 
 ### Changed
 

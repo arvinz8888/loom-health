@@ -57,3 +57,17 @@ export {
   type VisitError,
   type VisitErrorCode,
 } from "./domain/visit.js";
+export { MemoryBackend, type KeyValueBackend } from "./storage/backend.js";
+export {
+  emptyDocument,
+  migrateDocument,
+  type LoomDocument,
+} from "./storage/document.js";
+export { LoomStorageError, type StorageErrorCode } from "./storage/errors.js";
+export {
+  changePassphrase,
+  destroyAll,
+  loadDocument,
+  saveDocument,
+  STORAGE_KEY,
+} from "./storage/store.js";
