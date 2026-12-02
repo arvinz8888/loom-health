@@ -20,6 +20,16 @@
   - `date.ts`：严格 `YYYY-MM-DD` 解析、分阶段年龄格式化
   - `card.ts`：急救卡构建器，**"未记录"与"无过敏"三态分离**
 - 19 个单元测试，覆盖 CARD-01 ~ CARD-10、DM 日期规则
+- **导出切片**：`src/domain/export.ts`
+  - `buildExportBundle`：按 id 排序、剔除 `storedPath`
+  - `toExportJSON`：键排序，**同一份数据导出字节一致**
+  - `toExportMarkdown`：前 15 行内含六项关键信息，过敏口径与急救卡一致
+- **就诊与用药切片**：`src/domain/visit.ts`、`src/domain/medication.ts`
+  - 删除就诊保留用药并解除关联（VISIT-04）
+  - 归一化药名必须显式确认（MED-02）
+  - 状态与日期一致性校验（MED-03）
+- `Result<T, E>` 显式错误类型，领域层不抛异常
+- 测试增至 **45 个**
 
 ### Changed
 

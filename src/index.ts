@@ -4,17 +4,40 @@
 
 export const VERSION = "0.0.0";
 
-/** 数据格式版本与 App 版本解耦：App 可以换，数据不能碎。 */
-export const SCHEMA_VERSION = 1;
+export { SCHEMA_VERSION } from "./domain/schema.js";
 
-export type { Field, EmergencyCard, CardInput, AllergyView, ContactView } from "./domain/card.js";
+export type {
+  AllergyView,
+  CardInput,
+  ContactView,
+  EmergencyCard,
+  Field,
+} from "./domain/card.js";
 export { buildEmergencyCard, maskPhone } from "./domain/card.js";
-export { formatAge, parseYMD } from "./domain/date.js";
+export { compareYMD, formatAge, isFuture, parseYMD, toYMD, type YMD } from "./domain/date.js";
+export {
+  buildExportBundle,
+  toExportJSON,
+  toExportMarkdown,
+  type EvidenceSummary,
+  type ExportBundle,
+  type ExportInput,
+} from "./domain/export.js";
+export {
+  applyNormalizedName,
+  currentMedications,
+  validateMedication,
+  type MedicationDraft,
+  type MedicationError,
+  type MedicationErrorCode,
+} from "./domain/medication.js";
+export { err, ok, type Result } from "./domain/result.js";
 export type {
   Allergy,
   BloodType,
   Condition,
   Contact,
+  Evidence,
   Medication,
   MedicationStatus,
   RecordStatus,
@@ -24,3 +47,13 @@ export type {
   Subject,
   Visit,
 } from "./domain/types.js";
+export {
+  activeVisits,
+  removeVisit,
+  validateVisit,
+  type RemoveVisitInput,
+  type RemoveVisitResult,
+  type VisitDraft,
+  type VisitError,
+  type VisitErrorCode,
+} from "./domain/visit.js";

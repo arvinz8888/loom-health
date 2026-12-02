@@ -105,8 +105,12 @@ export function buildEmergencyCard(input: CardInput, today: Date): EmergencyCard
         ? { kind: "unknown", reason: "unrecorded" }
         : { kind: "none" };
 
-  const activeConditions = conditions.filter((c) => c.status === "active");
-  const activeMeds = medications.filter((m) => m.status === "active");
+  const activeConditions = conditions.filter(
+    (c) => c.status === "active" && c.retractedAt === undefined,
+  );
+  const activeMeds = medications.filter(
+    (m) => m.status === "active" && m.retractedAt === undefined,
+  );
 
   const age = formatAge(subject.birthDate, today);
 

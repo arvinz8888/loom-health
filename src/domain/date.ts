@@ -70,3 +70,22 @@ export function formatAge(birthDate: string, today: Date): string | null {
   if (years >= 2) return `${years} 岁`;
   return rest === 0 ? `${years} 岁` : `${years} 岁 ${rest} 个月`;
 }
+
+/** 取 Date 的日历部分（本地时区）。 */
+export function toYMD(d: Date): YMD {
+  return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() };
+}
+
+/** 负数表示 a 早于 b。 */
+export function compareYMD(a: YMD, b: YMD): number {
+  if (a.year !== b.year) return a.year - b.year;
+  if (a.month !== b.month) return a.month - b.month;
+  return a.day - b.day;
+}
+
+/** 日期晚于 today 返回 true；日期非法返回 null。 */
+export function isFuture(dateStr: string, today: Date): boolean | null {
+  const d = parseYMD(dateStr);
+  if (d === null) return null;
+  return compareYMD(d, toYMD(today)) > 0;
+}
