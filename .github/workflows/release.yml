@@ -1,0 +1,42 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: 构建并发布
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run verify
+
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:web
+      - run: npx playwright test
+
+      - name: 打包静态站点
+        run: |
+          cd dist-web
+          zip -r "../loom-web-${GITHUB_REF_NAME}.zip" .
+          cd ..
+
+      - name: 创建 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: loom-web-*.zip
+          generate_release_notes: true
+          draft: false
+          prerelease: false
