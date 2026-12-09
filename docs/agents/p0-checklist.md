@@ -22,7 +22,7 @@
 
 | 项 | 值 |
 |---|---|
-| Required checks | `verify (ubuntu-latest, 22)`、`硬约束检查`、`e2e (chromium)` |
+| Required checks | `verify (ubuntu-latest, node 22)`、`硬约束检查`、`e2e (chromium)` |
 | 规则 | 禁直推 main；required checks 必须绿；分支必须最新；linear history；禁 force push / 删分支 |
 | Code Owner review | 敏感路径（storage/schema/export/adr/.github/LICENSE/SECURITY） |
 | Required approvals | 0（单维护者；靠 checks + CODEOWNERS） |
