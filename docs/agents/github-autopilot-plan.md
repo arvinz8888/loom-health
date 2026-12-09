@@ -1,6 +1,7 @@
 # GitHub 自动化开发流水线 · 方案草案 v0.1
 
 - 状态：**P0 已完成（2026-12-09）：公开仓库、Ruleset、smoke PR、CI 全绿；P1（VM + superagent）待执行**
+- 执行层：见 [operating-model-v1.md](operating-model-v1.md)（编制、节奏、指标、扩容规则）
 - 适用仓库：Loom（本地优先儿童健康账本）
 - 目标：Issue 进来自动分诊、复现、写测试、改代码、开 PR、过门禁；人只在“决策”和“高风险合并”时出现
 - 日期：2026-12-09
