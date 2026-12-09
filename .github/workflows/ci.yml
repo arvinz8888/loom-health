@@ -47,10 +47,10 @@ jobs:
             exit 1
           fi
 
-      # 只检查 src/：README 与文档里合法地出现"没有排名/没有同龄对比"这类否定表述。
-      - name: 禁用词检查（仅 src/）
+      # 只检查 src/；测试里用 not.toMatch 做反向断言，是合法的。
+      - name: 禁用词检查（仅 src/，排除测试）
         run: |
-          if grep -rnE '同龄|排名|落后于|评分' src --include='*.ts'; then
+          if grep -rnE '同龄|排名|落后于|评分' src --include='*.ts' | grep -v '\.test\.ts'; then
             echo "::error::检测到禁用词（不评价孩子）。"
             exit 1
           fi
