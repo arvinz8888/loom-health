@@ -1,166 +1,75 @@
-# P0 · 仓库就绪操作清单
+# P0 · 仓库就绪（已完成）
 
-- 状态：**仓库侧已提交本地；外部步骤待执行（建仓库 / bot / VM）**
-- 目标：一个空 PR 走完「开 PR → 3 个 required checks → 人审 → squash 合并」
+- 状态：**P0 完成（2026-12-09）**
+- 仓库：<https://github.com/arvinz8888/loom-health>（public）
+- main：`d6167db`
+- 验收：PR #1 走完 9 个 checks（3 个 required）+ squash 合并
 
-## 已完成（仓库内，已提交本地）
+## 已完成
 
-- [x] `.github/ISSUE_TEMPLATE/bug.yml`、`feature.yml`、`config.yml`
-- [x] `.github/pull_request_template.md`
-- [x] `.github/CODEOWNERS`（占位 handle，需替换）
-- [x] `AGENTS.md` 追加 `## Code Review Rules`
-- [x] `.github/workflows/ci.yml` 增加 `secret-scan`、并发取消、超时；公开仓库时启用 `dependency-review`
-- [x] `.github/dependabot.yml`（npm + Actions）
-- [x] `docs/agents/github-autopilot-plan.md`
-- [x] `docs/agents/runbook.md`
-- [x] `docs/agents/metrics.md`
-- [x] `docs/specs/TEMPLATE.md`、`docs/adr/TEMPLATE.md`
+- [x] UI 重构提交：`d786d8a`
+- [x] `gh` 2.106.1 安装（校验和验证）+ 登录
+- [x] 创建仓库并 push（先私有，后因 Ruleset 限制转公开）
+- [x] CODEOWNERS 指向 `@arvinz8888`
+- [x] 13 个标签（type/area/agent/risk/automerge）
+- [x] Ruleset `main-protection`（required checks + linear history + 禁 force push + Code Owner review）
+- [x] smoke PR #1 合并
+- [x] CI 全绿：verify 矩阵（macOS/Linux/Windows × Node 22/24）、guard、e2e、secret-scan
+- [x] Dependabot alerts / security updates
+- [x] 回归 issue：#12（导出/备份/记录入口缺失）、#13（依赖漏洞）
 
-## 待执行（需要 GitHub 权限或机器）
-
-### 1. 收尾当前 UI 重构（人）
-
-当前工作区还有未提交的 UI 改动。**先由人确认重构完成**，再提交；不要让 Agent 在未提交的重构上开工。
-
-```sh
-npm run verify
-git add src
-git commit -m "refactor(ui): 收尾界面重构"
-```
-
-> 不要用 `git add -A` 把 P0 文件混进这次提交；P0 单独一个 commit。
-
-### 2. 安装 `gh`
-
-本机没有 Homebrew。打开 <https://github.com/cli/cli/releases/latest>，下载 macOS universal `.pkg` 安装；或下载 `darwin_arm64.tar.gz` 解压到 `~/.local/bin`。
-
-```sh
-gh --version
-gh auth login
-gh auth status
-```
-
-### 3. 建私有仓库并 push
-
-```sh
-gh repo create loom-health --private --source=. --remote=origin --push
-git remote -v
-```
-
-> 仓库名可改；如果先建了空仓库，也可以用 `git remote add origin <url>` 再 push。
-
-建好后，仓库 → Settings → Code security and analysis：
-
-- 开启 **Dependency graph**
-- 开启 **Dependabot alerts**
-- 开启 **Dependabot security updates**
-
-> 私有个人仓库不支持 `dependency-review`（需要 GitHub Code Security）；Dependabot 是免费的替代。
-
-### 4. 建 Agent 机器账号
-
-1. 用独立邮箱注册一个 GitHub 账号（例如 `loom-agent`）。
-2. 仓库 → Settings → Collaborators → Add people → 角色 **Write**。
-3. **不要**在主力 Mac 上登录这个账号；只在 P1 的专用 VM 上登录。
-4. P1 时在 VM 上创建 `gh-agent` wrapper：
-
-```sh
-mkdir -p ~/.local/bin
-cat > ~/.local/bin/gh-agent <<'EOF'
-#!/bin/sh
-GH_CONFIG_DIR="$HOME/.config/gh-agent" exec gh "$@"
-EOF
-chmod +x ~/.local/bin/gh-agent
-
-gh-agent auth login
-gh-agent api user --jq .login
-```
-
-### 5. 替换 CODEOWNERS 占位
-
-```sh
-# 把 @your-github-handle 换成你的 GitHub handle（不要 @）
-sed -i '' 's/@your-github-handle/@yourhandle/g' .github/CODEOWNERS
-git add .github/CODEOWNERS
-git commit -m "chore: 配置 CODEOWNERS"
-```
-
-> 只列敏感路径，不写 `*`，否则 docs 自动合并会被“等 owner review”卡住。
-
-### 6. 配 Ruleset
-
-Settings → Rules → Rulesets → **New branch ruleset**：
+## 关键设置
 
 | 项 | 值 |
 |---|---|
-| Target branches | `main` |
-| Enforcement | Active |
-| Require a pull request before merging | 开 |
-| Required approvals | **0**（单维护者；靠 checks + CODEOWNERS） |
-| Dismiss stale approvals | 开 |
-| Require status checks | `verify (ubuntu-latest, 22)`、`硬约束检查`、`e2e (chromium)` |
-| Require branches to be up to date | 开 |
-| Require review from Code Owners | 开（CODEOWNERS 替换后） |
-| Block force pushes | 开 |
-| Require linear history | 开 |
-| Bypass list | **Repository admin**（你自己）；**不要加 Agent** |
+| Required checks | `verify (ubuntu-latest, 22)`、`硬约束检查`、`e2e (chromium)` |
+| 规则 | 禁直推 main；required checks 必须绿；分支必须最新；linear history；禁 force push / 删分支 |
+| Code Owner review | 敏感路径（storage/schema/export/adr/.github/LICENSE/SECURITY） |
+| Required approvals | 0（单维护者；靠 checks + CODEOWNERS） |
+| Bypass | 只有 `@arvinz8888`；**不要加 Agent** |
+| 观察项 | `secret-scan`、`dependency-review` 再跑 3 次全绿后加入 required |
 
-> `secret-scan` 先观察 3 次全绿，再加入 required；避免第三方 Action 首跑就把门禁卡死。
-> 私有仓库的 `dependency-review` 会自动跳过（仓库转公开后才会跑），不要把它设为 required。
+> GitHub Free 的**私有**仓库不支持 Ruleset / 分支保护（API 返回 403）。
+> 所以 2026-12-09 把仓库转为公开。如果必须私有：升级 GitHub Pro，或接受“无硬门禁 + 人工合并”。
 
-### 7. 建标签
+## 已知例外
 
-```sh
-gh label create "type:bug"      --color "d73a4a" --description "缺陷" --force
-gh label create "type:feat"     --color "a2eeef" --description "功能" --force
-gh label create "type:docs"     --color "0075ca" --description "文档" --force
-gh label create "needs-triage"  --color "fbca04" --description "等待分诊" --force
-gh label create "agent:go"      --color "0e8a16" --description "允许 Agent 动代码" --force
-gh label create "agent:queued"  --color "c2e0c6" --description "已接单，排队" --force
-gh label create "agent:running" --color "1d76db" --description "Agent 正在执行" --force
-gh label create "agent:pr"      --color "5319e7" --description "已开 PR" --force
-gh label create "agent:blocked" --color "b60205" --description "卡住，需要人回答" --force
-gh label create "needs-human"   --color "e99695" --description "必须人处理" --force
-gh label create "risk:high"     --color "d93f0b" --description "高风险路径" --force
-gh label create "automerge"     --color "0e8a16" --description "允许自动合并（仅白名单）" --force
-gh label create "agent:pause"   --color "6a737d" --description "暂停该 Issue 的 Agent" --force
-```
+- e2e 有 2 个用例标了 `test.fixme`：导出 Markdown、加密备份。UI 重构后入口没了，见 issue #12。
+- `npm audit` 6 项、Dependabot 15 项（3 critical），主要在 vitest/vite dev 链；修复要 breaking upgrade，见 issue #13。
+- `dependency-review` 在公开仓库会跑；先观察，不急着设为 required。
 
-### 8. 空 PR 验证
+## 安全
+
+- P0 用的 PAT 已经在聊天里出现过。**收尾后去 <https://github.com/settings/tokens> 撤销它**，需要时再新建。
+- 本地 `gh` 的登录凭据在 keychain；撤销 PAT 后需要重新登录。
+- 仓库公开：禁止提交真实儿童数据、`.env`、密钥；测试只用合成数据。
+
+## P1 待执行（需要你 / VM）
+
+1. **建 Agent 机器账号**：独立邮箱注册（例如 `loom-agent`），仓库 → Settings → Collaborators → 角色 **Write**。不要在主力 Mac 登录。
+2. **专用 Linux VM**：Node 24、pnpm、git 2.32+、Python 3.8+、tmux、gh 2.48+。
+3. 按 [github-autopilot-plan.md](github-autopilot-plan.md) 第 9 节装 DSH + `dsh-superagent`，独立 `superagent` profile。
+4. 影子模式 1 周：allowlist 只放你自己，只开 `/agent triage`，不写代码。
+
+## 复现命令（从零）
 
 ```sh
-git switch -c chore/ci-smoke
-git commit --allow-empty -m "chore: CI smoke"
-git push -u origin chore/ci-smoke
-gh pr create --draft --title "chore: CI smoke" --body "验证 required checks"
-gh pr ready
+# gh：从 releases 下载 macOS 包，校验 checksums.txt 后放到 ~/.local/bin
+gh auth login
+
+# 公开仓库（私有仓库在 Free 计划没有 Ruleset）
+gh repo create loom-health --public --source=. --remote=origin --push
+
+# 标签
+gh label create "type:bug" --color "d73a4a" --description "缺陷" --force
+# …其余标签见 git 历史 cc04afc 之前的脚本
+
+# Ruleset：POST /repos/{owner}/{repo}/rulesets
+# 见 docs/agents/github-autopilot-plan.md 第 10.3 节
 ```
-
-等 checks 全绿，然后：
-
-```sh
-gh pr merge --squash --delete-branch
-```
-
-**P0 完成标准**：这个 PR 能合并；main 上能看到 required checks 生效；直推 main 被拒绝。
-
-### 9. 进入 P1（另开）
-
-- 专用 Linux VM：Node 24、pnpm、git、python3、tmux、gh。
-- 装 DSH + `dsh-superagent`，独立 `superagent` profile。
-- allowlist 只放你自己；先只开 `/agent triage`，跑 1 周影子模式。
-- 具体步骤见 [github-autopilot-plan.md](github-autopilot-plan.md) 第 9 节与第 13 节。
-
-## 已知问题（不要混进 P0）
-
-`npm audit` 当前报告 6 个漏洞（3 moderate、1 high、2 critical），主要在 `vitest` / `vite` 的 dev 依赖链；修复需要 breaking upgrade。单开 Issue 处理，不要为了让 P0 的 audit 变绿而强升。
 
 ## 回滚
 
-P0 只改仓库文件，不碰数据。要撤销：
-
-```sh
-git revert <p0-commit>
-```
-
-Ruleset / collaborator 在 GitHub 设置里手动恢复。
+- 代码：`git revert <sha>`，走 PR。
+- Ruleset：GitHub → Settings → Rules → 删除 `main-protection`。
+- 公开转私有：Settings → General → Danger Zone；注意私有后 Ruleset 会失效（Free 计划）。
