@@ -34,7 +34,7 @@ jobs:
           cd ..
 
       - name: 创建 GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: loom-web-*.zip
           generate_release_notes: true
