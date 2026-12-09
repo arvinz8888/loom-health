@@ -9,7 +9,8 @@
 - [x] `.github/pull_request_template.md`
 - [x] `.github/CODEOWNERS`（占位 handle，需替换）
 - [x] `AGENTS.md` 追加 `## Code Review Rules`
-- [x] `.github/workflows/ci.yml` 增加 `dependency-review`、`secret-scan`、并发取消、超时
+- [x] `.github/workflows/ci.yml` 增加 `secret-scan`、并发取消、超时；公开仓库时启用 `dependency-review`
+- [x] `.github/dependabot.yml`（npm + Actions）
 - [x] `docs/agents/github-autopilot-plan.md`
 - [x] `docs/agents/runbook.md`
 - [x] `docs/agents/metrics.md`
@@ -47,6 +48,14 @@ git remote -v
 ```
 
 > 仓库名可改；如果先建了空仓库，也可以用 `git remote add origin <url>` 再 push。
+
+建好后，仓库 → Settings → Code security and analysis：
+
+- 开启 **Dependency graph**
+- 开启 **Dependabot alerts**
+- 开启 **Dependabot security updates**
+
+> 私有个人仓库不支持 `dependency-review`（需要 GitHub Code Security）；Dependabot 是免费的替代。
 
 ### 4. 建 Agent 机器账号
 
@@ -96,7 +105,8 @@ Settings → Rules → Rulesets → **New branch ruleset**：
 | Require linear history | 开 |
 | Bypass list | **Repository admin**（你自己）；**不要加 Agent** |
 
-> `dependency-review` 和 `secret-scan` 先观察 3 次全绿，再加入 required；避免第三方 Action 首跑就把门禁卡死。
+> `secret-scan` 先观察 3 次全绿，再加入 required；避免第三方 Action 首跑就把门禁卡死。
+> 私有仓库的 `dependency-review` 会自动跳过（仓库转公开后才会跑），不要把它设为 required。
 
 ### 7. 建标签
 
@@ -140,6 +150,10 @@ gh pr merge --squash --delete-branch
 - 装 DSH + `dsh-superagent`，独立 `superagent` profile。
 - allowlist 只放你自己；先只开 `/agent triage`，跑 1 周影子模式。
 - 具体步骤见 [github-autopilot-plan.md](github-autopilot-plan.md) 第 9 节与第 13 节。
+
+## 已知问题（不要混进 P0）
+
+`npm audit` 当前报告 6 个漏洞（3 moderate、1 high、2 critical），主要在 `vitest` / `vite` 的 dev 依赖链；修复需要 breaking upgrade。单开 Issue 处理，不要为了让 P0 的 audit 变绿而强升。
 
 ## 回滚
 

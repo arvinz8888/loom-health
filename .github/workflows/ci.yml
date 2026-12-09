@@ -76,7 +76,9 @@ jobs:
     name: dependency-review
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.event_name == 'pull_request'
+    # 私有个人仓库不支持 dependency-review（需要 GitHub Code Security）。
+    # 这里保留为“公开仓库时才跑”；私有仓库靠 Dependabot alerts + CODEOWNERS。
+    if: github.event_name == 'pull_request' && github.event.repository.visibility == 'public'
     permissions:
       contents: read
       pull-requests: write
