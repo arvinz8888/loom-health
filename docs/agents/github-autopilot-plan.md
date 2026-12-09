@@ -1,6 +1,6 @@
 # GitHub 自动化开发流水线 · 方案草案 v0.1
 
-- 状态：**已确认（2026-12-09）；P0 仓库侧已落地，P1（VM + superagent）待执行**
+- 状态：**P0 已完成（2026-12-09）：公开仓库、Ruleset、smoke PR、CI 全绿；P1（VM + superagent）待执行**
 - 适用仓库：Loom（本地优先儿童健康账本）
 - 目标：Issue 进来自动分诊、复现、写测试、改代码、开 PR、过门禁；人只在“决策”和“高风险合并”时出现
 - 日期：2026-12-09
@@ -40,7 +40,7 @@
 
 | 阻塞 | 现状 | 处理 |
 |---|---|---|
-| 没有远端 | `git remote -v` 为空 | P0 第一步建 GitHub 私有仓库并 push |
+| 没有远端 | `git remote -v` 为空 | P0 第一步建 GitHub 仓库并 push（后因 GitHub Free 限制转公开） |
 | 没有 `gh` | `gh: command not found`，且本机没有 Homebrew | 装 GitHub CLI（官方 pkg 或二进制），`gh auth login` |
 | 工作区不干净 | 盘点时 11 个改动：UI 重构删了 4 个 screen 和 `download.ts`，新增 `Gate.tsx` 等 | **先由人收尾并提交**，不要让 Agent 在未提交的重构上开工 |
 | 缺 Agent 账号 | 无 bot 账号 | 建独立 GitHub 机器账号，只授该仓库 Write |
@@ -279,7 +279,7 @@ needs-triage ──▶ agent:queued ──▶ agent:running ──▶ agent:pr
 | `docs/agents/metrics.md` | 指标定义与查询命令 | 人 |
 | `docs/agents/p0-checklist.md` | P0 的可执行步骤与命令 | 人 |
 | `.github/workflows/ci.yml` | 增加 `secret-scan`、并发取消、超时；公开仓库时启用 `dependency-review` | 人 |
-| `.github/dependabot.yml` | 私有仓库的依赖告警替代（npm + Actions） | 人 |
+| `.github/dependabot.yml` | 依赖告警（npm + Actions） | 人 |
 | `scripts/check-agent-diff.mjs`（可选） | 检查 diff 预算、测试断言删除、敏感路径 | 人 |
 
 ### 8.2 `AGENTS.md` 追加段（建议原文）
@@ -521,15 +521,14 @@ Worker 每次只读：
 
 | Check | 来源 | 阻断 | 备注 |
 |---|---|---|---|
-| `verify (ubuntu-latest, 22)` | 现有 CI | 是 | 主门禁；其他矩阵可保留但不作为 required |
+| `verify (ubuntu-latest, node 22)` | 现有 CI | 是 | 主门禁；其他矩阵可保留但不作为 required |
 | `硬约束检查` | 现有 `guard` job | 是 | 零网络 + 禁用词 |
 | `e2e (chromium)` | 现有 CI | 是 | Draft PR 也跑；等成本需要再跳过 |
 | `secret-scan` | 新增 gitleaks | 是（观察 3 次后） | 防 token 误提交 |
 | `diff-budget` | 可选脚本 | Agent PR 是 | >400 行 / >10 文件 → 失败并提示拆 Issue |
 
-> 私有个人仓库**不支持** `dependency-review`（需要 GitHub Code Security）。
-> 替代：开启 **Dependabot alerts / security updates**，并用 CODEOWNERS 强制 `package.json` 人审。
-> 以后仓库转公开，再把 `dependency-review` 加回 required。
+> 仓库已于 2026-12-09 转为**公开**，`dependency-review` 可用；先观察 3 次全绿，再加进 required。
+> 如果以后转回私有（GitHub Free），`dependency-review` 会跳过，需要 GitHub Code Security。
 
 ### 10.2 现有 `guard` 的改进点（可作为第一个 Agent 任务）
 
@@ -646,7 +645,7 @@ Worker 每次只读：
 > 逐条命令见 [p0-checklist.md](p0-checklist.md)。
 
 - [ ] 收尾当前 UI 重构：`npm run verify` 绿 → commit → push
-- [ ] 建 GitHub **私有**仓库；`git remote add origin`；push `main`
+- [ ] 建 GitHub **公开**仓库（GitHub Free 私有仓库不支持 Ruleset）；`git remote add origin`；push `main`
 - [ ] 安装 `gh`（官方 pkg / 二进制；本机无 Homebrew）
 - [ ] 建 Agent 机器账号；邀请为 Write collaborator
 - [ ] 配 Ruleset：禁直推、required checks、CODEOWNERS、linear history
@@ -939,7 +938,7 @@ gh pr merge 131 --squash --delete-branch
 **推荐组合**：
 
 - 主：`dsh-superagent`（调度 + 执行 + PR）
-- 门禁：GitHub Actions（现有 CI + secret-scan + Dependabot alerts）
+- 门禁：GitHub Actions（现有 CI + secret-scan + dependency-review + Dependabot alerts）
 - 人机协作：`dsh-github-flow`（你日常在 DSH 里看 PR、抓 CI 日志、准备发版）
 - 评审：优先跨家族模型；没有就“新 Session + 对抗 prompt”
 - 没有常驻机器时：先用 gh-aw 做分诊/评审，代码仍走人
@@ -967,7 +966,7 @@ gh pr merge 131 --squash --delete-branch
 
 | 决策 | 选择 |
 |---|---|
-| 仓库 | 私有仓库；个人账号 |
+| 仓库 | 公开仓库（2026-12-09 由私有转公开；GitHub Free 私有仓库不支持 Ruleset） |
 | 账号 | 个人账号 + 独立 GitHub 机器账号（Write） |
 | 运行位置 | 专用 Linux VM |
 | 引擎 | DeepSeek 实现 + 跨家族评审（可选开关） |
@@ -993,6 +992,6 @@ gh pr merge 131 --squash --delete-branch
 
 ## 19. 下一步
 
-1. 执行 [p0-checklist.md](p0-checklist.md) 的 1–8 步：收尾 UI 提交、建私有仓库、bot 账号、CODEOWNERS、Ruleset、标签、空 PR。
+1. 执行 [p0-checklist.md](p0-checklist.md) 的 1–8 步：收尾 UI 提交、建公开仓库、bot 账号、CODEOWNERS、Ruleset、标签、空 PR。
 2. P0 空 PR 合并后进入 P1：专用 Linux VM + `dsh-superagent` 影子模式。
 3. 每阶段结束更新 [metrics.md](metrics.md) 与本节，不要只改聊天记录。
