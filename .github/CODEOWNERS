@@ -1,13 +1,13 @@
-# P0 占位：把 @your-github-handle 全部替换成仓库所有者（例如 @alice）。
+# P0 占位：把 @arvinz8888 全部替换成仓库所有者（例如 @alice）。
 # 替换前本文件不会生效；也不要在 Ruleset 里启用 "Require review from Code Owners"。
 #
 # 只列敏感路径，不要写 `*`：写了 `*` 会让所有 PR（包括 docs）都需要人审，
 # L3 的 docs 自动合并就无法工作。
 
-/src/storage/           @your-github-handle
-/src/domain/schema.ts   @your-github-handle
-/src/domain/export.ts   @your-github-handle
-/docs/adr/              @your-github-handle
-/.github/               @your-github-handle
-/SECURITY.md            @your-github-handle
-/LICENSE                @your-github-handle
+/src/storage/           @arvinz8888
+/src/domain/schema.ts   @arvinz8888
+/src/domain/export.ts   @arvinz8888
+/docs/adr/              @arvinz8888
+/.github/               @arvinz8888
+/SECURITY.md            @arvinz8888
+/LICENSE                @arvinz8888
