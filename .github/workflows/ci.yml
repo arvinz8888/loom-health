@@ -101,7 +101,7 @@ jobs:
         with:
           fetch-depth: 0
       # 个人账号可免费使用；组织仓库需要在仓库 secrets 里配置 GITLEAKS_LICENSE。
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
