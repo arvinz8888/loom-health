@@ -1,6 +1,6 @@
 # GitHub 自动化开发流水线 · 方案草案 v0.1
 
-- 状态：**草案，待确认；本文不构成实施，仓库尚未因此改动**
+- 状态：**已确认（2026-12-09）；P0 仓库侧已落地，P1（VM + superagent）待执行**
 - 适用仓库：Loom（本地优先儿童健康账本）
 - 目标：Issue 进来自动分诊、复现、写测试、改代码、开 PR、过门禁；人只在“决策”和“高风险合并”时出现
 - 日期：2026-12-09
@@ -963,17 +963,18 @@ gh pr merge 131 --squash --delete-branch
 
 ---
 
-## 17. 待确认的决策（请拍板）
+## 17. 已确认的决策（2026-12-09）
 
-1. **仓库与账号**：建在个人账号还是组织？私有还是公开？能否创建一个独立的 GitHub 机器账号（Write 权限）？
-2. **运行位置**：专用 Linux VM（推荐）/ macOS 独立用户 / 纯 GitHub Actions？如果选 VM，本机有没有 Docker/Lima/UTM，或一台闲置 Linux 机器？
-3. **引擎**：只用 DeepSeek，还是“DeepSeek 实现 + Claude/另一家族评审”？后者需要额外的 API key，但能显著降低自洽盲区。
-4. **自治上限**：首期只到 L2（所有 PR 人审），还是直接开 L3 的 `docs/**` 自动合并？我建议 **L2 起步，第 3 周再开 docs 白名单**。
-5. **触发方式**：所有新 Issue 自动分诊 + 只有 `/agent fix` 才改代码（推荐）；还是所有 `agent:go` 都自动改？
+| 决策 | 选择 |
+|---|---|
+| 仓库 | 私有仓库；个人账号 |
+| 账号 | 个人账号 + 独立 GitHub 机器账号（Write） |
+| 运行位置 | 专用 Linux VM |
+| 引擎 | DeepSeek 实现 + 跨家族评审（可选开关） |
+| 自治上限 | L2 起步；第 3 周开 `docs/**` 自动合并 |
+| 触发 | 自动分诊 + `/agent fix` 授权后才改代码 |
 
-我的默认建议（如果你不想逐项选）：
-
-> 私有仓库、个人账号 + 独立机器账号；专用 Linux VM；DeepSeek 实现 + 跨家族评审（可选开关）；L2 起步、第 3 周开 docs 自动合并；自动分诊 + `/agent fix` 授权。
+变更这些决策时，同步更新 [p0-checklist.md](p0-checklist.md) / [runbook.md](runbook.md)，不要只改聊天记录。
 
 ---
 
@@ -990,9 +991,8 @@ gh pr merge 131 --squash --delete-branch
 
 ---
 
-## 19. 下一步（确认后）
+## 19. 下一步
 
-1. 你拍板第 17 节的 3–5 个决策。
-2. 我按 P0 出一份**可执行的 checklist + 具体文件 diff**（Issue Forms、PR 模板、CODEOWNERS、AGENTS.md 追加段、Ruleset 步骤）。
-3. 先做 P0（不碰 Agent 运行时），跑通一个空 PR 的全链路。
-4. 再装 superagent，进 P1 影子模式。
+1. 执行 [p0-checklist.md](p0-checklist.md) 的 1–8 步：收尾 UI 提交、建私有仓库、bot 账号、CODEOWNERS、Ruleset、标签、空 PR。
+2. P0 空 PR 合并后进入 P1：专用 Linux VM + `dsh-superagent` 影子模式。
+3. 每阶段结束更新 [metrics.md](metrics.md) 与本节，不要只改聊天记录。

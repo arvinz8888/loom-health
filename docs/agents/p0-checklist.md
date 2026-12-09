@@ -1,9 +1,9 @@
 # P0 · 仓库就绪操作清单
 
-- 状态：**仓库侧文件已就绪；外部步骤待执行**
+- 状态：**仓库侧已提交本地；外部步骤待执行（建仓库 / bot / VM）**
 - 目标：一个空 PR 走完「开 PR → 3 个 required checks → 人审 → squash 合并」
 
-## 已完成（仓库内，待提交）
+## 已完成（仓库内，已提交本地）
 
 - [x] `.github/ISSUE_TEMPLATE/bug.yml`、`feature.yml`、`config.yml`
 - [x] `.github/pull_request_template.md`
