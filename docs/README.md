@@ -13,6 +13,7 @@
 | [08-delivery-plan.md](08-delivery-plan.md) | 交付流程（9 阶段 / 6 门） | ✅ |
 | [specs/](specs/) | 功能规格与追踪矩阵 | ✅ |
 | [adr/](adr/) | 架构决策记录（0001 技术栈 / 0002 存储加密） | ✅ |
+| [agents/](agents/) | GitHub 自动化方案、P0 清单、Runbook、指标 | ✅ 方案待落地 |
 | [07-review-synthesis.md](07-review-synthesis.md) | 五人对抗评审合并结论 | ✅ |
 | [06-adversarial-review-log.md](06-adversarial-review-log.md) | 五人评审原文（投资人/大厂/合规/技术/用户） | ✅ |
 
