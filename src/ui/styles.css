@@ -45,27 +45,27 @@ body {
 }
 
 .screen {
-  max-width: 560px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 32px 20px 64px;
+  padding: 28px 18px 64px;
   min-height: 100dvh;
 }
 
 .brand {
-  font-size: 40px;
+  font-size: 36px;
   letter-spacing: -0.02em;
-  margin: 24px 0 4px;
+  margin: 20px 0 4px;
 }
 
 .tagline {
   color: var(--muted);
-  margin: 0 0 32px;
+  margin: 0 0 28px;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .field {
@@ -116,7 +116,7 @@ button {
 }
 
 .secondary {
-  padding: 10px 14px;
+  padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: transparent;
@@ -124,7 +124,7 @@ button {
 }
 
 .link {
-  margin-top: 20px;
+  margin-top: 14px;
   border: 0;
   background: none;
   color: var(--accent);
@@ -142,11 +142,7 @@ button {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
-  margin-top: 24px;
-}
-
-.hint.warn {
-  color: var(--danger);
+  margin-top: 22px;
 }
 
 .error {
@@ -155,55 +151,16 @@ button {
   margin: 8px 0 0;
 }
 
+.notice {
+  color: var(--accent);
+  font-size: 14px;
+}
+
 .muted {
   color: var(--muted);
 }
 
-.step {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-
-/* ---- 主界面 ---- */
-
-.app {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 12px 16px 48px;
-}
-
-.tabs {
-  display: flex;
-  gap: 6px;
-  padding: 6px;
-  background: var(--chip);
-  border-radius: 12px;
-  margin-bottom: 16px;
-}
-
-.tab {
-  flex: 1;
-  padding: 10px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  border-radius: 8px;
-  font-weight: 500;
-}
-
-.tab.active {
-  background: var(--card-bg);
-  color: var(--fg);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
-}
-
-.tab.lock {
-  flex: 0 0 auto;
-  padding-inline: 14px;
-}
-
-/* ---- 急救卡 ---- */
+/* ---- 卡片 ---- */
 
 .card {
   background: var(--card-bg);
@@ -219,12 +176,12 @@ button {
   gap: 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
-.card-head h2 {
+.card-head h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
 }
 
 .age {
@@ -234,9 +191,9 @@ button {
 
 .row {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 64px 1fr;
   gap: 12px;
-  padding: 10px 0;
+  padding: 12px 0;
   align-items: start;
 }
 
@@ -291,42 +248,29 @@ button {
   opacity: 0.85;
 }
 
-.card-note {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-  border-top: 1px dashed var(--line);
-  padding-top: 12px;
-}
-
-.actions {
+.card-actions {
   display: flex;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
-.actions .secondary {
+.card-actions .primary {
   flex: 1;
 }
 
-/* ---- 编辑 ---- */
+/* ---- 编辑区 ---- */
 
-.edit {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.section {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 
-.panel {
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
-}
-
-.panel h3 {
+.section h2 {
   margin: 0 0 12px;
-  font-size: 16px;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .list {
@@ -347,63 +291,27 @@ button {
   font-size: 15px;
 }
 
-.inline-form {
+.row-form {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  margin-top: 10px;
 }
 
-.inline-form input {
-  flex: 1 1 140px;
+.row-form input {
+  flex: 1 1 120px;
 }
 
-.inline-form select {
+.row-form select {
   flex: 0 0 auto;
   width: auto;
 }
 
 @media (max-width: 420px) {
   .row {
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 56px 1fr;
   }
-  .card-head h2 {
-    font-size: 22px;
+  .card-head h1 {
+    font-size: 24px;
   }
-}
-
-/* ---- 设置 ---- */
-
-.small {
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.notice {
-  color: var(--accent);
-  font-size: 14px;
-}
-
-.danger-zone {
-  border-color: color-mix(in srgb, var(--danger) 40%, var(--line));
-}
-
-.secondary.danger {
-  color: var(--danger);
-  border-color: color-mix(in srgb, var(--danger) 40%, var(--line));
-}
-
-.lock-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.lock-links .link {
-  margin-top: 14px;
-}
-
-.field input[type="file"] {
-  padding: 10px;
-  font-size: 14px;
 }
