@@ -521,7 +521,7 @@ Worker 每次只读：
 
 | Check | 来源 | 阻断 | 备注 |
 |---|---|---|---|
-| `verify (ubuntu-latest, 22)` | 现有 CI | 是 | 主门禁；其他矩阵可保留但不作为 required |
+| `verify (ubuntu-latest, node 22)` | 现有 CI | 是 | 主门禁；其他矩阵可保留但不作为 required |
 | `硬约束检查` | 现有 `guard` job | 是 | 零网络 + 禁用词 |
 | `e2e (chromium)` | 现有 CI | 是 | Draft PR 也跑；等成本需要再跳过 |
 | `secret-scan` | 新增 gitleaks | 是（观察 3 次后） | 防 token 误提交 |
